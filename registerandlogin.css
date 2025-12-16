@@ -1,0 +1,157 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html,body {
+  height: 100%;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg,#f7f7f7,#eceff4);
+  background-image: url(images/Screenshot\ 2025-12-09\ 151630.png);
+}
+
+/* center page */
+.page {
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+/* card */
+.card {
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  border-radius:14px;
+  padding:28px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  animation: drop .5s ease;
+}
+
+@keyframes drop {
+  from { opacity:0; transform:translateY(-20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.title {
+  text-align:center;
+  font-size:1.8rem;
+  font-weight:600;
+  margin-bottom:18px;
+  color:#1f2937;
+}
+
+.field { margin-top:14px; }
+
+label {
+  font-size:14px;
+  margin-bottom:6px;
+  display:block;
+  color:#475569;
+}
+
+input {
+  width:100%;
+  height:46px;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #d9dce3;
+  font-size:1rem;
+  background:#fbfdff;
+  outline:none;
+}
+
+input:focus {
+  border-color:#5f6bff;
+  box-shadow:0 6px 18px rgba(95,107,255,0.15);
+}
+
+.btn {
+  width:100%;
+  height:48px;
+  border:none;
+  margin-top:20px;
+  border-radius:12px;
+  background:linear-gradient(90deg,#4753ff,#5b6bff);
+  color:#fff;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s;
+}
+.btn:hover { opacity:.85; }
+
+.error {
+  display:none;
+  color:#e11d48;
+  font-size:.9rem;
+  margin-top:6px;
+  text-align:center;
+}
+
+.hint {
+  text-align:center;
+  margin-top:14px;
+  font-size:.85rem;
+  color:#64748b;
+}
+.hint a {
+  color:#4f5bff;
+  font-weight:600;
+  text-decoration:none;
+}
+.hint a:hover { text-decoration:underline; }
+
+/* small hint under password */
+.details {
+  display:none;
+  text-align:left;
+  font-size:.8rem;
+  color:#6b7280;
+  margin-top:4px;
+}
+
+/* show hint when focus */
+#regPass:focus + #passHint {
+  display:block;
+}
+
+/* Password field container */
+.field-password {
+  position: relative;
+}
+
+/* الـ hint يظهر فوق مباشرة أو أسفل الحقل */
+.field-password .details {
+  display: none;
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 6px;
+  padding-left: 10px;
+}
+
+/* الـ error أسفل الحقل */
+.field-password .error {
+  font-size: 0.85rem;
+  color: #e11d48;
+  margin-top: 4px;
+  text-align: left;
+}
+
+/* Input focus effect */
+.field-password input:focus {
+  border-color: #5f6bff;
+  box-shadow: 0 6px 18px rgba(95,107,255,0.15);
+  outline: none;
+  padding-right: 40px; /* لو حابب تحط eye icon مستقبلاً */
+}
+
+/* Eye icon placeholder (اختياري) */
+.field-password .toggle-pass {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 1rem;
+  color: #64748b;
+}
