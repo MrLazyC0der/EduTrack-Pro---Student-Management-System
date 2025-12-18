@@ -1,7 +1,7 @@
 /**
  * ========================================
  * EduTrack Pro - Student Management System
- * Final Fixed Core JavaScript with localStorage
+ * Complete Fixed JavaScript with localStorage
  * ========================================
  */
 
@@ -12,7 +12,8 @@ let isEditing = false;
 let currentEditID = null;
 
 /* 2. UTILITY FUNCTIONS */
-const generateUniqueID = () => "_" + Math.random().toString(36).substr(2, 9);
+const generateUniqueID = () =>
+  "_" + Math.random().toString(36).substring(2, 11);
 const confirmCustom = (message) => confirm(message);
 
 function validatePassword(password) {
@@ -84,8 +85,9 @@ function renderStudents(list = students) {
                     <div class="flex-grow-1">
                         <h6 class="fw-bold mb-1">${student.name}</h6>
                         <small class="text-muted d-block mb-2">ID: ${student.id} | Year ${student.year}</small>
-                        <div class="d-flex gap-2 mb-3">
+                        <div class="d-flex gap-2 flex-wrap mb-3">
                             <span class="badge bg-primary">${student.department}</span>
+                            <span class="badge bg-info text-dark">Grade: ${student.grade}</span>
                             ${feeBadge}
                         </div>
                         <div>
@@ -116,6 +118,8 @@ function renderAttendanceDropdown() {
 
 function renderAttendanceTable() {
   const tbody = document.getElementById("attendance-table");
+  if (!tbody) return;
+
   tbody.innerHTML = "";
 
   if (attendanceRecords.length === 0) {
@@ -188,11 +192,63 @@ function setupPasswordValidation() {
   });
 }
 
+function renderReports() {
+  // Safely update each element with error checking
+  const updateElement = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.textContent = value;
+    }
+  };
+
+  // Main stats
+  updateElement("report-total-students", students.length);
+  updateElement("report-fees-paid", students.filter((s) => s.feesPaid).length);
+  updateElement(
+    "report-fees-pending",
+    students.filter((s) => !s.feesPaid).length
+  );
+  updateElement("report-attendance-records", attendanceRecords.length);
+
+  // Attendance Summary
+  updateElement(
+    "report-present",
+    attendanceRecords.filter((a) => a.status === "Present").length
+  );
+  updateElement(
+    "report-late",
+    attendanceRecords.filter((a) => a.status === "Late").length
+  );
+  updateElement(
+    "report-absent",
+    attendanceRecords.filter((a) => a.status === "Absent").length
+  );
+
+  // Department Distribution
+  updateElement(
+    "report-cs",
+    students.filter((s) => s.department === "CS").length
+  );
+  updateElement(
+    "report-it",
+    students.filter((s) => s.department === "IT").length
+  );
+  updateElement(
+    "report-is",
+    students.filter((s) => s.department === "IS").length
+  );
+  updateElement(
+    "report-ai",
+    students.filter((s) => s.department === "AI").length
+  );
+}
+
 function renderAll() {
   updateStats();
   renderStudents();
   renderAttendanceTable();
   renderAttendanceDropdown();
+  renderReports();
 }
 
 function navigateTo(viewName) {
@@ -206,11 +262,16 @@ function navigateTo(viewName) {
   document
     .querySelector(`.nav-link[data-view="${viewName}"]`)
     ?.classList.add("active");
+
+  // Force update reports when navigating to reports view
+  if (viewName === "reports") {
+    renderReports();
+  }
 }
 
 /* 4. STUDENT LOGIC */
 function handleStudentFormSubmit(e) {
-  if (e) e.preventDefault(); // Handle event
+  if (e) e.preventDefault();
 
   const form = document.getElementById("student-form");
   const idInput = document.getElementById("studentID");
@@ -384,7 +445,7 @@ function editAttendance(uid) {
       ).value;
     }
     saveToLocalStorage();
-    btn.textContent = "Mark Attendance";
+    btn.textContent = "Submit Record";
     btn.onclick = markAttendance;
     document.getElementById("attendance-student").value = "";
     renderAll();
@@ -397,6 +458,7 @@ function deleteAttendance(uid) {
   attendanceRecords = attendanceRecords.filter((r) => r.uniqueID !== uid);
   saveToLocalStorage();
   renderAll();
+  showToast("Attendance deleted.", "warning");
 }
 
 /* 6. INITIALIZATION */
@@ -404,8 +466,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // Load from localStorage
   const storedStudents = localStorage.getItem("students");
   const storedAttendance = localStorage.getItem("attendanceRecords");
-  if (storedStudents) students = JSON.parse(storedStudents);
-  if (storedAttendance) attendanceRecords = JSON.parse(storedAttendance);
+  try {
+    if (storedStudents) students = JSON.parse(storedStudents);
+    if (storedAttendance) attendanceRecords = JSON.parse(storedAttendance);
+  } catch (e) {
+    console.error("Error parsing localStorage data:", e);
+    students = [];
+    attendanceRecords = [];
+  }
 
   document.getElementById("attendance-date").value = new Date()
     .toISOString()
@@ -426,4 +494,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
-
