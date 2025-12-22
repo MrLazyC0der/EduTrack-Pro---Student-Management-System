@@ -28,45 +28,49 @@
 
   <body>
     <!-- Sidebar (Now Dark and Professional with Text Brand) -->
-    <aside class="sidebar">
+    <aside class="sidebar" role="navigation" aria-label="Main Navigation">
       <div class="brand">
         <h4 class="text-white fw-bold mb-0">EduTrack Pro</h4>
         <small class="text-primary fw-bold">Management</small>
       </div>
 
       <nav class="nav flex-column">
-        <!-- Data-view attribute is used by JS router -->
-        <a class="nav-link" data-view="students">
+        <a
+          class="nav-link active"
+          data-view="students"
+          role="button"
+          tabindex="0"
+        >
           <i class="fa-solid fa-users"></i>
           <span>Student Roster</span>
         </a>
-        <a class="nav-link" data-view="courses">
+        <a class="nav-link" data-view="courses" role="button" tabindex="0">
           <i class="fa-solid fa-book"></i>
           <span>Course Modules</span>
         </a>
-        <a class="nav-link" data-view="attendance">
+        <a class="nav-link" data-view="attendance" role="button" tabindex="0">
           <i class="fa-solid fa-clipboard-check"></i>
           <span>Daily Attendance</span>
         </a>
-        <a class="nav-link" data-view="reports">
+        <a class="nav-link" data-view="reports" role="button" tabindex="0">
           <i class="fa-solid fa-chart-line"></i>
           <span>System Reports</span>
         </a>
-        <a class="nav-link" data-view="about">
+        <a class="nav-link" data-view="about" role="button" tabindex="0">
           <i class="fa-solid fa-circle-info"></i>
           <span>About</span>
         </a>
-        <a class="nav-link" data-view="contact">
+        <a class="nav-link" data-view="contact" role="button" tabindex="0">
           <i class="fa-solid fa-envelope"></i>
           <span>Contact</span>
         </a>
+        
+
       </nav>
 
-      <div class="mt-auto text-center p-3">
-        <small class="text-white-50" style="font-size: 0.7rem"
-          >v2.1 Professional</small
-        >
-      </div>
+     
+      <a href="register.html" class="m-nav-link" role="button" tabindex="0"> <i class="fa-solid fa-user-plus"></i>
+    <span>Register</span></a>
     </aside>
 
     <!-- Main Content -->
@@ -80,14 +84,16 @@
             src="images/college_logo.jpg"
             alt="College Logo"
           />
-
+          
           <!-- University Logo -->
           <img
             class="uni-logo"
             src="images/uni_logo.jpg"
             alt="University Mark"
           />
+          
         </div>
+        
       </div>
 
       <!-- Header / Stats (Static, remains visible) -->
@@ -748,5 +754,6 @@
 
     <!-- Custom JavaScript -->
     <script src="js/script1.js"></script>
+    <script src="js/mobileMenu.js"></script>
   </body>
 </html>

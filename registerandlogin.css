@@ -5,6 +5,7 @@ html,body {
   font-family: "Poppins", sans-serif;
   background: linear-gradient(135deg,#f7f7f7,#eceff4);
   background-image: url(images/Screenshot\ 2025-12-09\ 151630.png);
+  background-position: center;
 }
 
 /* center page */
